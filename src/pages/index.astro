@@ -6,7 +6,9 @@ import { getSeason, scoreText, opponentText } from '../lib/seasons.js';
 const s = getSeason(site.currentSeason);
 const recent = [...s.schedule].reverse().slice(0, 4);
 const fmt = (iso) => { const [, m, d] = iso.split('-'); return `${m}/${d}`; };
-const topAvg = [...s.batting].sort((a, b) => b.avg - a.avg)[0];
+// Batting leader among regulars: at least 2 plate appearances per team game.
+const minPA = 2 * s.batting.team.g;
+const topAvg = [...s.batting.players].filter((p) => p.pa >= minPA).sort((a, b) => b.avg - a.avg)[0];
 const f = site.homeField;
 const fullAddress = `${f.street}, ${f.city}`;
 const q = encodeURIComponent(fullAddress);

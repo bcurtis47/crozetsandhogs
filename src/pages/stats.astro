@@ -8,31 +8,41 @@ const avg = (v) => v.toFixed(3).replace(/^0/, '');
 // Innings like "15.1" mean 15⅓; sort on outs.
 const outs = (ip) => { const [w, f = '0'] = String(ip).split('.'); return Number(w) * 3 + Number(f); };
 
+const fmt3 = (v) => (v == null ? '–' : v >= 1 ? v.toFixed(3) : v.toFixed(3).replace(/^0/, ''));
+const fmt2 = (v) => (v == null ? '–' : v.toFixed(2));
+const n = (key, label, extra = {}) => ({ key, label, num: true, ...extra });
+
 const tables = [
   {
-    id: 'batting', title: 'BATTING', defaultKey: 'avg', defaultDir: 'desc',
+    id: 'batting', title: 'BATTING', defaultKey: 'avg', defaultDir: 'desc', minWidth: 1100,
     cols: [
-      { key: 'name', label: 'PLAYER' }, { key: 'ab', label: 'AB', num: true }, { key: 'r', label: 'R', num: true },
-      { key: 'h', label: 'H', num: true }, { key: 'avg', label: 'AVG', num: true, fmt: avg }, { key: 'rbi', label: 'RBI', num: true },
-      { key: '2b', label: '2B', num: true }, { key: '3b', label: '3B', num: true }, { key: 'hr', label: 'HR', num: true },
+      { key: 'name', label: 'PLAYER' }, n('g', 'G'), n('pa', 'PA'), n('ab', 'AB'), n('r', 'R'), n('h', 'H'),
+      n('2b', '2B'), n('3b', '3B'), n('hr', 'HR'), n('rbi', 'RBI'), n('hbp', 'HBP'), n('bb', 'BB'), n('so', 'SO'),
+      n('sf', 'SF'), n('sb', 'SB'), n('cs', 'CS'), n('avg', 'AVG', { fmt: fmt3 }), n('obp', 'OBP', { fmt: fmt3 }),
+      n('slg', 'SLG', { fmt: fmt3 }), n('ops', 'OPS', { fmt: fmt3 }),
     ],
-    rows: s.batting,
+    data: s.batting,
   },
   {
-    id: 'pitching', title: 'PITCHING', defaultKey: 'era', defaultDir: 'asc',
+    id: 'pitching', title: 'PITCHING', defaultKey: 'era', defaultDir: 'asc', minWidth: 1000,
     cols: [
-      { key: 'name', label: 'PITCHER' }, { key: 'w', label: 'W', num: true }, { key: 'l', label: 'L', num: true },
-      { key: 'era', label: 'ERA', num: true, fmt: (v) => v.toFixed(2) }, { key: 'so', label: 'SO', num: true },
-      { key: 'ip', label: 'IP', num: true, sortVal: outs },
+      { key: 'name', label: 'PITCHER' }, n('g', 'G'), n('gs', 'GS'), n('w', 'W'), n('l', 'L'), n('sv', 'SV'),
+      n('ip', 'IP', { sortVal: outs }), n('bf', 'BF'), n('h', 'H'), n('r', 'R'), n('er', 'ER'), n('hr', 'HR'),
+      n('hbp', 'HBP'), n('bb', 'BB'), n('so', 'SO'), n('whip', 'WHIP', { fmt: fmt2 }), n('oba', 'OBA', { fmt: fmt3 }),
+      n('era', 'ERA', { fmt: fmt2 }),
     ],
-    rows: s.pitching,
+    data: s.pitching,
   },
 ];
----
+const byLast = (name) => { const parts = name.split(' '); return `${parts.slice(1).join(' ')} ${parts[0]}`; };
+const sortValue = (c, v) => (c.key === 'name' ? byLast(v) : c.sortVal ? c.sortVal(v) : v == null ? -1 : v);
+const show = (c, v) => (c.fmt ? c.fmt(v) : v);
+const updated = new Date(s.batting.updated + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+------
 <Base title="Stats" current="stats">
   <div class="wrap page-head">
     <h1>TEAM STATS</h1>
-    <p class="lede">{s.year} Sandhogs. Tap any column to sort. Tap again to flip highest and lowest.</p>
+    <p class="lede">{s.year} Sandhogs, every player. Tap any column to sort. Tap again to flip highest and lowest.</p>
   </div>
   {tables.map((t) => (
     <section class="wrap">
@@ -41,7 +51,7 @@ const tables = [
         <span class="sort-note" data-note={t.id}></span>
       </div>
       <div class="scroll" style="border-top: 3px solid var(--ink)">
-        <table class="stat-table" data-table={t.id} data-default-key={t.defaultKey} data-default-dir={t.defaultDir} style="min-width: 600px">
+        <table class="stat-table" data-table={t.id} data-default-key={t.defaultKey} data-default-dir={t.defaultDir} style={`min-width: ${t.minWidth}px`}>
           <thead><tr>
             {t.cols.map((c) => (
               <th class={c.num ? 'num' : undefined} data-key={c.key} data-num={c.num ? '1' : '0'} data-label={c.label} style={c.num ? 'text-align: right' : 'text-align: left'}>
@@ -50,22 +60,29 @@ const tables = [
             ))}
           </tr></thead>
           <tbody>
-            {t.rows.map((r) => (
+            {t.data.players.map((r) => (
               <tr>
                 {t.cols.map((c) => (
-                  <td class={c.num ? 'num' : undefined} data-key={c.key} data-sort={c.sortVal ? c.sortVal(r[c.key]) : r[c.key]} style={c.key === 'name' ? 'font-weight: 700' : undefined}>
-                    {c.fmt ? c.fmt(r[c.key]) : r[c.key]}
+                  <td class={c.num ? 'num' : undefined} data-key={c.key} data-sort={sortValue(c, r[c.key])} style={c.key === 'name' ? 'font-weight: 700' : undefined}>
+                    {show(c, r[c.key])}
                   </td>
                 ))}
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr style="border-top: 3px solid var(--ink); font-weight: 700">
+              {t.cols.map((c) => (
+                <td class={c.num ? 'num' : undefined}>{c.key === 'name' ? 'TEAM' : show(c, t.data.team[c.key])}</td>
+              ))}
+            </tr>
+          </tfoot>
         </table>
       </div>
     </section>
   ))}
   <section class="wrap">
-    <p style="margin: 0; padding: 16px; background: var(--steel); font-size: 14px; line-height: 1.6">These are the Sandhogs who appeared in the league's {s.year} stat leaders. Full team stats from GameChanger are coming.</p>
+    <p class="mono muted" style="margin: 0; font-size: 13px">Source: Blue Ridge Men's Baseball League stats. Updated {updated}.</p>
   </section>
 </Base>
 
