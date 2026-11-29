@@ -27,10 +27,13 @@ const fullTitle = title ? `${title} · Crozet Sandhogs` : 'Crozet Sandhogs · Me
   <div class="rail"></div><div class="rail2"></div>
   <header>
     <div class="wrap">
-      <a class="brand" href="/">
-        <img src="/logo.png" alt="Crozet Sandhogs logo" width="60" height="60">
-        <span><b>CROZET SANDHOGS</b><small>BRMBL · CROZET, VA</small></span>
-      </a>
+      <div class="brand">
+        <a href="/"><img src="/logo.png" alt="Crozet Sandhogs home" width="60" height="60"></a>
+        <span>
+          <a href="/" class="brand-name"><b>CROZET SANDHOGS</b></a>
+          <small><a href="https://www.htosports.com/teams/default.asp?u=BLUERIDGEMENSBASEBAL1&s=baseball&p=home" target="_blank" rel="noopener" title="Blue Ridge Men's Baseball League">BRMBL</a> · CROZET, VA</small>
+        </span>
+      </div>
       <nav aria-label="Main">
         {links.map((l) => (
           <a href={l.href} class={l.key === 'join' ? 'join' : undefined} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
