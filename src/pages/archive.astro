@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { seasons, scoreText, opponentText } from '../lib/seasons.js';
+
+const fmt = (iso) => { const [, m, d] = iso.split('-'); return `${m}/${d}`; };
+const first = seasons[seasons.length - 1]?.year;
+---
+<Base title="Season Archive" current="archive">
+  <div class="wrap page-head">
+    <h1>SEASON ARCHIVE</h1>
+    <p class="lede">Every Sandhogs season, starting with our first in {first}.</p>
+    <p class="mono" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px">
+      {seasons.map((s) => <a class="btn" href={`#season-${s.year}`} style="font-family: var(--mono); font-size: 15px; padding: 12px 22px">{s.year}</a>)}
+    </p>
+  </div>
+
+  {seasons.map((s) => (
+    <section class="wrap" id={`season-${s.year}`}>
+      <div class="board" style="padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+        <div>
+          <div class="label" style="font-size: 13px; letter-spacing: 3px">{s.season.label.toUpperCase()}</div>
+          <div style="font-family: var(--head); font-weight: 700; font-size: 64px; line-height: 1; margin-top: 8px">{s.year}</div>
+          <div style="margin-top: 8px; font-family: 'IBM Plex Sans', sans-serif; color: #E4E2E1">Coach {s.season.coach} · Home field: {s.season.homeField}</div>
+        </div>
+        <div class="dim" style="text-align: right; font-size: 14px">LEAGUE CHAMPION<br><span style="color: #fff; font-size: 18px">{s.season.leagueChampion.toUpperCase()}</span></div>
+      </div>
+      <div class="stats4" style="border: 3px solid var(--ink); border-top: none">
+        <div style="padding-left: 22px"><div class="big" style="font-size: 48px">{s.season.record.wins}–{s.season.record.losses}</div><div class="cap">REGULAR SEASON</div></div>
+        <div style="padding-left: 22px"><div class="big" style="font-size: 48px">{s.season.finish.toUpperCase()}</div><div class="cap">BRMBL STANDINGS</div></div>
+        <div style="padding-left: 22px"><div class="big" style="font-size: 48px">{s.season.runsFor}–{s.season.runsAgainst}</div><div class="cap">RUNS FOR – AGAINST</div></div>
+        <div style="padding-left: 22px"><div class="big" style="font-size: 48px">{s.season.last10}</div><div class="cap">LAST 10 GAMES</div></div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px">
+        <div style="flex: 999 1 520px; min-width: 0">
+          <h2>{s.year} RESULTS</h2>
+          <div class="list" style="columns: 260px 2; column-gap: 32px; font-size: 14px">
+            {s.schedule.map((g) => (
+              <div><span>{fmt(g.date)} {opponentText(g).toUpperCase()}</span><strong class={g.result === 'W' ? 'win' : undefined}>{scoreText(g).toUpperCase()}</strong></div>
+            ))}
+          </div>
+        </div>
+        <div style="flex: 1 1 300px; min-width: 0">
+          <h2>{s.year} ROSTER</h2>
+          <div class="list" style="font-size: 14px">
+            {s.roster.map((p) => <div style="justify-content: flex-start"><span class="win" style="width: 36px; font-weight: 700">{p.number}</span><span>{p.name.toUpperCase()}</span></div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

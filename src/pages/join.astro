@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Join the Team" current="join" description="Play for the Crozet Sandhogs in the Blue Ridge Men's Baseball League.">
+  <div class="wrap page-head">
+    <h1>GET ON BOARD</h1>
+    <p class="lede">The Sandhogs are filling the {site.nextSeason} roster. Send your info and Coach Nick Kirchner will follow up with tryout details.</p>
+  </div>
+  <section class="wrap">
+    <div style="display: flex; flex-wrap: wrap; border: 3px solid var(--ink)">
+      <div class="board" style="flex: 1 1 320px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+        <div class="label" style="letter-spacing: 3px">BOARDING INFO</div>
+        <div><div class="dim" style="font-size: 13px">GAME DAY</div><div style="font-size: 18px; margin-top: 4px">SUNDAY AFTERNOONS</div></div>
+        <div><div class="dim" style="font-size: 13px">HOME FIELD</div><div style="font-size: 18px; margin-top: 4px">GREENWOOD PARK</div></div>
+        <div><div class="dim" style="font-size: 13px">LEAGUE</div><div style="font-size: 18px; margin-top: 4px">BLUE RIDGE MEN'S BASEBALL LEAGUE</div></div>
+        <div style="border-top: 1px dashed #6E6260; padding-top: 18px; font-size: 14px; line-height: 1.6; font-family: 'IBM Plex Sans', sans-serif">Looking at other teams too? League free agents can email <a href="mailto:President@brmbl.org" style="color: var(--blue-light)">President@brmbl.org</a>.</div>
+      </div>
+      <form class="ticket" id="join-form" data-endpoint={site.contactEndpoint} style="flex: 999 1 520px; min-width: 0; padding: 32px; border-left: 3px dashed var(--rule)">
+        <label>NAME<input name="name" type="text" required autocomplete="name" maxlength="100"></label>
+        <label>EMAIL<input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+        <label>PHONE<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label>POSITION
+          <select name="position"><option>Pitcher</option><option>Catcher</option><option>Infield</option><option>Outfield</option><option>Utility</option></select>
+        </label>
+        <label class="full">EXPERIENCE<textarea name="message" rows="4" maxlength="3000" placeholder="Where have you played?"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn full" type="submit" style="font-size: 20px; letter-spacing: 2px">PUNCH MY TICKET</button>
+        <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('join-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { status.textContent = 'The sign-up form is not connected yet. Please check back soon.'; return; }
+    const data = Object.fromEntries(new FormData(form));
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.textContent = 'Got it. Coach Kirchner will be in touch.';
+    } catch {
+      status.textContent = 'Something went wrong sending that. Please try again in a few minutes.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

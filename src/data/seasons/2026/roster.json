@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Joe Fore",
+    "number": 4
+  },
+  {
+    "name": "Jason Frazier",
+    "number": 5
+  },
+  {
+    "name": "Kelly Hackley",
+    "number": 6
+  },
+  {
+    "name": "Nick Calabrese",
+    "number": 7
+  },
+  {
+    "name": "Dustin Krasner",
+    "number": 8
+  },
+  {
+    "name": "Tom Jones",
+    "number": 9
+  },
+  {
+    "name": "Kevin Grant",
+    "number": 11
+  },
+  {
+    "name": "Zack Jones",
+    "number": 12
+  },
+  {
+    "name": "Aldo Fialk",
+    "number": 13
+  },
+  {
+    "name": "Nick Kirchner",
+    "number": 14,
+    "role": "Coach"
+  },
+  {
+    "name": "Drew Cobb",
+    "number": 17
+  },
+  {
+    "name": "Jeff Fulmer",
+    "number": 22
+  },
+  {
+    "name": "Logan Lee",
+    "number": 23
+  },
+  {
+    "name": "Sam Parkins",
+    "number": 24
+  },
+  {
+    "name": "Ron Hisel",
+    "number": 25
+  },
+  {
+    "name": "Luke James",
+    "number": 32
+  },
+  {
+    "name": "Joe Clark",
+    "number": 40
+  },
+  {
+    "name": "Brent Curtis",
+    "number": 47
+  },
+  {
+    "name": "Elliott Erkel",
+    "number": 55
+  },
+  {
+    "name": "Jack Marshall",
+    "number": 87
+  },
+  {
+    "name": "Brian Hensen",
+    "number": 97
+  }
+]

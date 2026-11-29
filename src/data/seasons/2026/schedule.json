@@ -1,0 +1,178 @@
+[
+  {
+    "date": "2026-04-12",
+    "time": "2:00 PM",
+    "opponent": "Brewers",
+    "home": false,
+    "location": "Charlottesville",
+    "result": "L",
+    "us": 1,
+    "them": 18,
+    "forfeit": false
+  },
+  {
+    "date": "2026-04-19",
+    "time": "2:00 PM",
+    "opponent": "Minutemen",
+    "home": false,
+    "location": "Crozet",
+    "result": "W",
+    "us": 18,
+    "them": 17,
+    "forfeit": false
+  },
+  {
+    "date": "2026-04-26",
+    "time": "2:00 PM",
+    "opponent": "Royals",
+    "home": false,
+    "location": "Louisa",
+    "result": "W",
+    "us": 10,
+    "them": 1,
+    "forfeit": false
+  },
+  {
+    "date": "2026-05-03",
+    "time": "2:00 PM",
+    "opponent": "Cannons",
+    "home": true,
+    "location": "Louisa",
+    "result": "L",
+    "us": 10,
+    "them": 12,
+    "forfeit": false
+  },
+  {
+    "date": "2026-05-17",
+    "time": "4:00 PM",
+    "opponent": "Minutemen",
+    "home": true,
+    "location": "Crozet",
+    "result": "L",
+    "us": 6,
+    "them": 12,
+    "forfeit": false
+  },
+  {
+    "date": "2026-05-31",
+    "time": "2:00 PM",
+    "opponent": "Royals",
+    "home": true,
+    "location": "Crozet",
+    "result": "W",
+    "us": 11,
+    "them": 8,
+    "forfeit": false
+  },
+  {
+    "date": "2026-06-07",
+    "time": "2:00 PM",
+    "opponent": "Brewers",
+    "home": true,
+    "location": "Crozet",
+    "result": "L",
+    "us": 5,
+    "them": 6,
+    "forfeit": false
+  },
+  {
+    "date": "2026-06-14",
+    "time": "2:00 PM",
+    "opponent": "Rebels",
+    "home": true,
+    "location": "Orange",
+    "result": "W",
+    "us": 11,
+    "them": 4,
+    "forfeit": false
+  },
+  {
+    "date": "2026-06-28",
+    "time": "2:00 PM",
+    "opponent": "Royals",
+    "home": false,
+    "location": "Crozet",
+    "result": "W",
+    "us": null,
+    "them": null,
+    "forfeit": true
+  },
+  {
+    "date": "2026-06-28",
+    "time": "4:00 PM",
+    "opponent": "Royals",
+    "home": false,
+    "location": "Crozet",
+    "result": "W",
+    "us": null,
+    "them": null,
+    "forfeit": true
+  },
+  {
+    "date": "2026-07-26",
+    "time": "2:00 PM",
+    "opponent": "Royals",
+    "home": true,
+    "location": "Crozet",
+    "result": "W",
+    "us": 20,
+    "them": 2,
+    "forfeit": false
+  },
+  {
+    "date": "2026-08-02",
+    "time": "2:00 PM",
+    "opponent": "Brewers",
+    "home": false,
+    "location": "Crozet",
+    "result": "L",
+    "us": 9,
+    "them": 10,
+    "forfeit": false
+  },
+  {
+    "date": "2026-08-02",
+    "time": "4:00 PM",
+    "opponent": "Brewers",
+    "home": true,
+    "location": "Crozet",
+    "result": "W",
+    "us": null,
+    "them": null,
+    "forfeit": true
+  },
+  {
+    "date": "2026-08-09",
+    "time": "2:00 PM",
+    "opponent": "Minutemen",
+    "home": false,
+    "location": "Greene",
+    "result": "W",
+    "us": 21,
+    "them": 3,
+    "forfeit": false
+  },
+  {
+    "date": "2026-08-23",
+    "time": "2:00 PM",
+    "opponent": "Rebels",
+    "home": true,
+    "location": "Crozet",
+    "result": "W",
+    "us": 21,
+    "them": 0,
+    "forfeit": false
+  },
+  {
+    "date": "2026-08-30",
+    "time": "2:00 PM",
+    "opponent": "Cannons",
+    "home": false,
+    "location": "Spotsylvania",
+    "result": "L",
+    "us": 4,
+    "them": 5,
+    "forfeit": false
+  }
+]

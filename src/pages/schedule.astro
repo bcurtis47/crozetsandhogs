@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { getSeason, scoreText, shortDate, opponentText } from '../lib/seasons.js';
+
+const s = getSeason(site.currentSeason);
+---
+<Base title="Schedule" current="schedule">
+  <div class="wrap page-head">
+    <h1>TIMETABLE</h1>
+    <p class="lede">The {site.nextSeason} schedule will post here once the league releases it. Below: every {s.year} game and final score.</p>
+  </div>
+  <section class="wrap">
+    <div class="scroll">
+      <table class="timetable" style="min-width: 720px">
+        <thead><tr><th>DATE</th><th>TIME</th><th>OPPONENT</th><th>LOCATION</th><th style="text-align: right">FINAL</th></tr></thead>
+        <tbody>
+          {s.schedule.map((g) => (
+            <tr>
+              <td>{shortDate(g.date).toUpperCase()}</td>
+              <td class="dim">{g.time}</td>
+              <td style="font-weight: 700">{opponentText(g).toUpperCase()}</td>
+              <td class="dim">{g.location.toUpperCase()}</td>
+              <td class={g.result === 'W' ? 'res win' : 'res'}>{scoreText(g).toUpperCase()}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot><tr><td colspan="3">REGULAR SEASON {s.season.record.wins}–{s.season.record.losses}</td><td colspan="2" style="text-align: right">RUNS {s.season.runsFor} FOR · {s.season.runsAgainst} AGAINST</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+</Base>

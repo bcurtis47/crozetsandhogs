@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { getSeason } from '../lib/seasons.js';
+
+const s = getSeason(site.currentSeason);
+const avg = (v) => v.toFixed(3).replace(/^0/, '');
+// Innings like "15.1" mean 15⅓; sort on outs.
+const outs = (ip) => { const [w, f = '0'] = String(ip).split('.'); return Number(w) * 3 + Number(f); };
+
+const tables = [
+  {
+    id: 'batting', title: 'BATTING', defaultKey: 'avg', defaultDir: 'desc',
+    cols: [
+      { key: 'name', label: 'PLAYER' }, { key: 'ab', label: 'AB', num: true }, { key: 'r', label: 'R', num: true },
+      { key: 'h', label: 'H', num: true }, { key: 'avg', label: 'AVG', num: true, fmt: avg }, { key: 'rbi', label: 'RBI', num: true },
+      { key: '2b', label: '2B', num: true }, { key: '3b', label: '3B', num: true }, { key: 'hr', label: 'HR', num: true },
+    ],
+    rows: s.batting,
+  },
+  {
+    id: 'pitching', title: 'PITCHING', defaultKey: 'era', defaultDir: 'asc',
+    cols: [
+      { key: 'name', label: 'PITCHER' }, { key: 'w', label: 'W', num: true }, { key: 'l', label: 'L', num: true },
+      { key: 'era', label: 'ERA', num: true, fmt: (v) => v.toFixed(2) }, { key: 'so', label: 'SO', num: true },
+      { key: 'ip', label: 'IP', num: true, sortVal: outs },
+    ],
+    rows: s.pitching,
+  },
+];
+---
+<Base title="Stats" current="stats">
+  <div class="wrap page-head">
+    <h1>TEAM STATS</h1>
+    <p class="lede">{s.year} Sandhogs. Tap any column to sort. Tap again to flip highest and lowest.</p>
+  </div>
+  {tables.map((t) => (
+    <section class="wrap">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+        <h2>{t.title}</h2>
+        <span class="sort-note" data-note={t.id}></span>
+      </div>
+      <div class="scroll" style="border-top: 3px solid var(--ink)">
+        <table class="stat-table" data-table={t.id} data-default-key={t.defaultKey} data-default-dir={t.defaultDir} style="min-width: 600px">
+          <thead><tr>
+            {t.cols.map((c) => (
+              <th class={c.num ? 'num' : undefined} data-key={c.key} data-num={c.num ? '1' : '0'} data-label={c.label} style={c.num ? 'text-align: right' : 'text-align: left'}>
+                <button type="button">{c.label}</button>
+              </th>
+            ))}
+          </tr></thead>
+          <tbody>
+            {t.rows.map((r) => (
+              <tr>
+                {t.cols.map((c) => (
+                  <td class={c.num ? 'num' : undefined} data-key={c.key} data-sort={c.sortVal ? c.sortVal(r[c.key]) : r[c.key]} style={c.key === 'name' ? 'font-weight: 700' : undefined}>
+                    {c.fmt ? c.fmt(r[c.key]) : r[c.key]}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+  <section class="wrap">
+    <p style="margin: 0; padding: 16px; background: var(--steel); font-size: 14px; line-height: 1.6">These are the Sandhogs who appeared in the league's {s.year} stat leaders. Full team stats from GameChanger are coming.</p>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll('table.stat-table').forEach((table) => {
+    const tbody = table.querySelector('tbody');
+    const heads = [...table.querySelectorAll('thead th')];
+    const note = document.querySelector(`[data-note="${table.dataset.table}"]`);
+    let key = table.dataset.defaultKey;
+    let dir = table.dataset.defaultDir;
+
+    function render() {
+      const th = heads.find((h) => h.dataset.key === key);
+      const num = th.dataset.num === '1';
+      const rows = [...tbody.querySelectorAll('tr')];
+      const val = (tr) => tr.querySelector(`td[data-key="${key}"]`).dataset.sort;
+      rows.sort((a, b) => {
+        const x = num ? Number(val(a)) : val(a).toLowerCase();
+        const y = num ? Number(val(b)) : val(b).toLowerCase();
+        return (x > y ? 1 : x < y ? -1 : 0) * (dir === 'asc' ? 1 : -1);
+      });
+      rows.forEach((r) => tbody.appendChild(r));
+      heads.forEach((h) => {
+        const on = h.dataset.key === key;
+        h.classList.toggle('on', on);
+        h.setAttribute('aria-sort', on ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
+        h.querySelector('button').textContent = h.dataset.label + (on ? (dir === 'asc' ? ' ▲' : ' ▼') : '');
+      });
+      tbody.querySelectorAll('td').forEach((td) => td.classList.toggle('on', td.dataset.key === key));
+      const word = num ? (dir === 'desc' ? 'HIGHEST' : 'LOWEST') : (dir === 'asc' ? 'A–Z' : 'Z–A');
+      note.textContent = `SORTED BY ${th.dataset.label} · ${word} FIRST`;
+    }
+
+    heads.forEach((h) => h.querySelector('button').addEventListener('click', () => {
+      if (h.dataset.key === key) dir = dir === 'asc' ? 'desc' : 'asc';
+      else { key = h.dataset.key; dir = h.dataset.num === '1' ? 'desc' : 'asc'; }
+      render();
+    }));
+    render();
+  });
+</script>

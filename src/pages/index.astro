@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { getSeason, scoreText, opponentText } from '../lib/seasons.js';
+
+const s = getSeason(site.currentSeason);
+const recent = [...s.schedule].reverse().slice(0, 4);
+const fmt = (iso) => { const [, m, d] = iso.split('-'); return `${m}/${d}`; };
+const topAvg = [...s.batting].sort((a, b) => b.avg - a.avg)[0];
+---
+<Base current="home">
+  <section style="background: var(--steel); padding-bottom: 0">
+    <div class="wrap" style="padding-top: 64px; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+      <div style="flex: 999 1 520px; min-width: 0">
+        <h1 style="font-size: clamp(52px, 8vw, 104px); line-height: .95">THE CROZET<br>EXPRESS<br><span style="color: var(--blue)">RUNS SUNDAYS.</span></h1>
+        <p class="lede" style="margin-top: 24px; font-size: 19px">Men's baseball from western Albemarle, playing in the Blue Ridge Men's Baseball League.</p>
+      </div>
+      <div class="board" style="flex: 1 1 340px; padding: 24px">
+        <div class="label" style="display: flex; justify-content: space-between; border-bottom: 1px solid #4A3E3C; padding-bottom: 10px"><span>NEXT DEPARTURE</span><span>{site.nextSeason}</span></div>
+        {site.nextGame ? (
+          <>
+            <div style="margin-top: 18px; font-size: 30px; font-weight: 700">{site.nextGame.opponent}</div>
+            <p class="dim" style="font-size: 16px">{site.nextGame.date} · {site.nextGame.time} · {site.nextGame.location}</p>
+          </>
+        ) : (
+          <>
+            <div style="margin-top: 18px; font-size: 26px; font-weight: 700">{site.nextSeason} SCHEDULE</div>
+            <p class="dim" style="font-size: 15px; line-height: 1.6">Coming soon. Sunday games, home field at Greenwood Park.</p>
+          </>
+        )}
+        <a class="btn" href="/schedule/" style="display: block; text-align: center; margin-top: 16px">FULL TIMETABLE</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 56px">
+    <h2 style="font-size: 34px">{s.year} BY THE NUMBERS</h2>
+    <div class="stats4">
+      <div><div class="big">{s.season.record.wins}–{s.season.record.losses}</div><div class="cap">REGULAR SEASON</div></div>
+      <div><div class="big">{s.season.finish.toUpperCase()}</div><div class="cap">IN THE BRMBL</div></div>
+      <div><div class="big">{s.season.runsFor}</div><div class="cap">RUNS SCORED</div></div>
+      <div><div class="big win">{topAvg.avg.toFixed(3).replace(/^0/, '')}</div><div class="cap">{topAvg.name.toUpperCase()} AVG</div></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>RECENT ARRIVALS</h2>
+    <div class="list" style="max-width: 720px">
+      {recent.map((g) => (
+        <div><span>{fmt(g.date)} {opponentText(g).toUpperCase()}</span><strong class={g.result === 'W' ? 'win' : undefined}>{scoreText(g).toUpperCase()}</strong></div>
+      ))}
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="wrap">
+      <div><h2>ALL ABOARD FOR {site.nextSeason}</h2><p style="margin: 8px 0 0; font-size: 18px">Roster spots open. Every position.</p></div>
+      <a class="btn light" href="/join/">GET ON BOARD</a>
+    </div>
+  </div>
+</Base>

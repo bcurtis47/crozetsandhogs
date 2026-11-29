@@ -1,0 +1,51 @@
+---
+const { title, description, current } = Astro.props;
+const links = [
+  { href: '/', label: 'HOME', key: 'home' },
+  { href: '/schedule/', label: 'SCHEDULE', key: 'schedule' },
+  { href: '/roster/', label: 'ROSTER', key: 'roster' },
+  { href: '/stats/', label: 'STATS', key: 'stats' },
+  { href: '/archive/', label: 'ARCHIVE', key: 'archive' },
+  { href: '/join/', label: 'JOIN', key: 'join' },
+];
+const fullTitle = title ? `${title} · Crozet Sandhogs` : 'Crozet Sandhogs · Men\'s Baseball in Crozet, VA';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description ?? 'The Crozet Sandhogs play in the Blue Ridge Men\'s Baseball League. Schedule, results, roster and stats.'}>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="rail"></div><div class="rail2"></div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/logo.png" alt="Crozet Sandhogs logo" width="60" height="60">
+        <span><b>CROZET SANDHOGS</b><small>BRMBL · CROZET, VA</small></span>
+      </a>
+      <nav aria-label="Main">
+        {links.map((l) => (
+          <a href={l.href} class={l.key === 'join' ? 'join' : undefined} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>CROZET SANDHOGS · BLUE RIDGE MEN'S BASEBALL LEAGUE</span>
+      <span>HOME FIELD: GREENWOOD PARK</span>
+    </div>
+  </footer>
+</body>
+</html>
