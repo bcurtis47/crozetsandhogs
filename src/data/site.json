@@ -2,5 +2,13 @@
   "currentSeason": 2026,
   "nextSeason": 2027,
   "nextGame": null,
-  "contactEndpoint": "https://fga4sb6dfewg4zzue6z2bnwe6e0pjvwc.lambda-url.us-east-2.on.aws/"
+  "contactEndpoint": "https://fga4sb6dfewg4zzue6z2bnwe6e0pjvwc.lambda-url.us-east-2.on.aws/",
+  "homeField": {
+    "name": "Greenwood Park",
+    "venue": "Greenwood Community Center",
+    "street": "865 Greenwood Road",
+    "city": "Crozet, VA 22932",
+    "lat": 38.0548,
+    "lon": -78.756
+  }
 }

@@ -7,6 +7,13 @@ const s = getSeason(site.currentSeason);
 const recent = [...s.schedule].reverse().slice(0, 4);
 const fmt = (iso) => { const [, m, d] = iso.split('-'); return `${m}/${d}`; };
 const topAvg = [...s.batting].sort((a, b) => b.avg - a.avg)[0];
+const f = site.homeField;
+const fullAddress = `${f.street}, ${f.city}`;
+const q = encodeURIComponent(fullAddress);
+const googleDir = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+const appleDir = `https://maps.apple.com/?daddr=${q}`;
+const bbox = [f.lon - 0.006, f.lat - 0.0035, f.lon + 0.006, f.lat + 0.0035].map((n) => n.toFixed(4)).join(',');
+const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${f.lat},${f.lon}`;
 ---
 <Base current="home">
   <section style="background: var(--steel); padding-bottom: 0">
@@ -49,6 +56,22 @@ const topAvg = [...s.batting].sort((a, b) => b.avg - a.avg)[0];
       {recent.map((g) => (
         <div><span>{fmt(g.date)} {opponentText(g).toUpperCase()}</span><strong class={g.result === 'W' ? 'win' : undefined}>{scoreText(g).toUpperCase()}</strong></div>
       ))}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>HOME STATION</h2>
+    <div style="display: flex; flex-wrap: wrap; border: 3px solid var(--ink)">
+      <div class="board" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+        <div class="label" style="letter-spacing: 3px">HOME FIELD</div>
+        <div style="font-family: var(--head); font-weight: 700; font-size: 34px; line-height: 1">{f.name.toUpperCase()}</div>
+        <div style="font-size: 16px; line-height: 1.6">{f.venue}<br>{f.street}<br>{f.city}</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto">
+          <a class="btn" href={googleDir} target="_blank" rel="noopener">GOOGLE MAPS</a>
+          <a class="btn light" href={appleDir} target="_blank" rel="noopener">APPLE MAPS</a>
+        </div>
+      </div>
+      <iframe title={`Map of ${f.name}, ${fullAddress}`} src={mapSrc} loading="lazy" style="flex: 999 1 420px; min-height: 340px; border: 0; display: block"></iframe>
     </div>
   </section>
 
