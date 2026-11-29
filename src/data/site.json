@@ -2,5 +2,5 @@
   "currentSeason": 2026,
   "nextSeason": 2027,
   "nextGame": null,
-  "contactEndpoint": ""
+  "contactEndpoint": "https://fga4sb6dfewg4zzue6z2bnwe6e0pjvwc.lambda-url.us-east-2.on.aws/"
 }
