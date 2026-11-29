@@ -38,7 +38,7 @@ const byLast = (name) => { const parts = name.split(' '); return `${parts.slice(
 const sortValue = (c, v) => (c.key === 'name' ? byLast(v) : c.sortVal ? c.sortVal(v) : v == null ? -1 : v);
 const show = (c, v) => (c.fmt ? c.fmt(v) : v);
 const updated = new Date(s.batting.updated + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-------
+---
 <Base title="Stats" current="stats">
   <div class="wrap page-head">
     <h1>TEAM STATS</h1>
