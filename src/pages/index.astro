@@ -54,7 +54,7 @@ const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&lay
 
   <section class="wrap">
     <h2>RECENT ARRIVALS</h2>
-    <div class="list" style="max-width: 720px">
+    <div class="list" style="max-width: 720px; border-top-color: var(--ink)">
       {recent.map((g) => (
         <div><span>{fmt(g.date)} {opponentText(g).toUpperCase()}</span><strong class={g.result === 'W' ? 'win' : 'loss'}>{scoreText(g).toUpperCase()}</strong></div>
       ))}

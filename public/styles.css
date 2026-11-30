@@ -29,7 +29,7 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 nav { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--head); font-weight: 500; font-size: 16px; letter-spacing: 1px; }
 nav a { padding: 10px 16px; color: var(--ink); text-decoration: none; }
 nav a[aria-current="page"] { background: var(--ink); color: #fff; }
-nav a.join { border: 2px solid var(--blue); }
+nav a.join { border: 2px solid var(--red); }
 nav a.join[aria-current="page"] { background: var(--blue); border-color: var(--blue); }
 
 h1 { margin: 0; font-family: var(--head); font-weight: 700; font-size: clamp(44px, 7vw, 84px); line-height: 1; letter-spacing: 1px; }
