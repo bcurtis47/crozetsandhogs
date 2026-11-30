@@ -11,7 +11,7 @@ const s = getSeason(site.currentSeason);
     <p class="lede">{s.year} roster · Coach {s.season.coach}</p>
   </div>
   <section class="wrap">
-    <div style="border-top: 3px solid var(--ink); display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 32px">
+    <div style="border-top: 3px solid var(--red); display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 32px">
       {s.roster.map((p) => (
         <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule)">
           <span style="width: 52px; font-family: var(--head); font-weight: 700; font-size: 30px; color: var(--blue)">{p.number}</span>

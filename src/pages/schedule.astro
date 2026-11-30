@@ -21,7 +21,7 @@ const s = getSeason(site.currentSeason);
               <td class="dim">{g.time}</td>
               <td style="font-weight: 700">{opponentText(g).toUpperCase()}</td>
               <td class="dim">{g.location.toUpperCase()}</td>
-              <td class={g.result === 'W' ? 'res win' : 'res'}>{scoreText(g).toUpperCase()}</td>
+              <td class={g.result === 'W' ? 'res win' : 'res loss'}>{scoreText(g).toUpperCase()}</td>
             </tr>
           ))}
         </tbody>

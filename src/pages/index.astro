@@ -56,7 +56,7 @@ const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&lay
     <h2>RECENT ARRIVALS</h2>
     <div class="list" style="max-width: 720px">
       {recent.map((g) => (
-        <div><span>{fmt(g.date)} {opponentText(g).toUpperCase()}</span><strong class={g.result === 'W' ? 'win' : undefined}>{scoreText(g).toUpperCase()}</strong></div>
+        <div><span>{fmt(g.date)} {opponentText(g).toUpperCase()}</span><strong class={g.result === 'W' ? 'win' : 'loss'}>{scoreText(g).toUpperCase()}</strong></div>
       ))}
     </div>
   </section>
@@ -69,7 +69,7 @@ const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&lay
         <div style="font-family: var(--head); font-weight: 700; font-size: 34px; line-height: 1">{f.name.toUpperCase()}</div>
         <div style="font-size: 16px; line-height: 1.6">{f.venue}<br>{f.street}<br>{f.city}</div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto">
-          <a class="btn" href={googleDir} target="_blank" rel="noopener">GOOGLE MAPS</a>
+          <a class="btn red" href={googleDir} target="_blank" rel="noopener">GOOGLE MAPS</a>
           <a class="btn light" href={appleDir} target="_blank" rel="noopener">APPLE MAPS</a>
         </div>
       </div>

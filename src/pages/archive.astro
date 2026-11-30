@@ -36,7 +36,7 @@ const first = seasons[seasons.length - 1]?.year;
           <h2>{s.year} RESULTS</h2>
           <div class="list" style="columns: 260px 2; column-gap: 32px; font-size: 14px">
             {s.schedule.map((g) => (
-              <div><span>{fmt(g.date)} {opponentText(g).toUpperCase()}</span><strong class={g.result === 'W' ? 'win' : undefined}>{scoreText(g).toUpperCase()}</strong></div>
+              <div><span>{fmt(g.date)} {opponentText(g).toUpperCase()}</span><strong class={g.result === 'W' ? 'win' : 'loss'}>{scoreText(g).toUpperCase()}</strong></div>
             ))}
           </div>
         </div>

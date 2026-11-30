@@ -50,7 +50,7 @@ const updated = new Date(s.batting.updated + 'T12:00:00Z').toLocaleDateString('e
         <h2>{t.title}</h2>
         <span class="sort-note" data-note={t.id}></span>
       </div>
-      <div class="scroll" style="border-top: 3px solid var(--ink)">
+      <div class="scroll" style="border-top: 3px solid var(--red)">
         <table class="stat-table" data-table={t.id} data-default-key={t.defaultKey} data-default-dir={t.defaultDir} style={`min-width: ${t.minWidth}px`}>
           <thead><tr>
             {t.cols.map((c) => (
